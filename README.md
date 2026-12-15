@@ -30,6 +30,8 @@
 | `village_names.json` | 各語言的村落名稱（依編號；英文沿用 `villages_cost.json`，缺少時顯示英文） |
 | `scrape_coin_master.py` | 從公開網頁抓取村落金額資料的爬蟲 |
 | `icon.svg` / `icon-180.png` / `icon-512.png` | App icon |
+| `mark.webp` | 大佬群 logo（開場動畫與隊伍視窗） |
+| `team-*.webp` | 四個隊伍的截圖 |
 | `manifest.webmanifest` | PWA manifest |
 
 ## 本機執行

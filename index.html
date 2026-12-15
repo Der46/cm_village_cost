@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#d4943a" />
+    <link rel="preload" as="image" href="mark.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -123,8 +124,10 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            margin-top: 5px;
-            padding: 4px 16px 4px 14px;
+            margin-top: 4px;
+            padding: 6px 16px 6px 14px;
+            border: 0;
+            cursor: pointer;
             background: linear-gradient(180deg, #bd5232 0%, #97391f 100%);
             color: #fff3dc;
             font-size: 12.5px;
@@ -138,6 +141,16 @@
             box-shadow: inset 0 0 0 1.5px rgba(255, 228, 180, 0.5), inset 0 -3px 0 rgba(80, 22, 8, 0.35);
             text-shadow: 0 1px 0 rgba(80, 22, 8, 0.6);
             user-select: none;
+        }
+
+        .maker:hover {
+            background: linear-gradient(180deg, #cc6240 0%, #a84326 100%);
+        }
+
+        /* clip-path would cut off an outline, so the focus ring is drawn inside */
+        .maker:focus-visible {
+            outline: none;
+            box-shadow: inset 0 0 0 3px #ffe4b4;
         }
 
         .maker svg {
@@ -720,6 +733,220 @@
             color: var(--ink-soft);
         }
 
+        .mk-link {
+            padding: 4px 2px;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            font-weight: 800;
+            color: #8a5114;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        /* ---------- Opening splash ---------- */
+        .splash {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 50% 45%, #7a4520, #1c0e06 70%);
+            animation: splashOut 0.4s ease-in 1s forwards;
+        }
+
+        .splash img {
+            width: min(78vw, 62vh, 460px);
+            height: auto;
+            animation: splashIn 0.45s ease-out both;
+        }
+
+        @keyframes splashIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+        }
+
+        @keyframes splashOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .splash,
+            .splash img {
+                animation-duration: 0.01s;
+            }
+        }
+
+        /* ---------- Team logo dialog ---------- */
+        .mk {
+            width: min(520px, calc(100vw - 12px));
+            max-width: none;
+            max-height: calc(100vh - 12px);
+            max-height: calc(100dvh - 12px);
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            color: var(--ink);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+
+        .mk[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mk::backdrop {
+            background: rgba(28, 14, 6, 0.65);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+
+        .mk-head {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px 4px 16px;
+        }
+
+        .mk-head h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .mk-close {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--surface-2);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* Keep 1 1 auto: with "flex: 1" (zero basis) iPhone Safari collapses the body */
+        .mk-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: 0 10px 10px;
+        }
+
+        .mk-stage {
+            position: relative;
+        }
+
+        .mk-stage img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            max-height: calc(100vh - 90px);
+            max-height: calc(100dvh - 90px);
+        }
+
+        .mk-stage.is-team img {
+            border-radius: var(--radius-md);
+            max-height: calc(100vh - 170px);
+            max-height: calc(100dvh - 170px);
+        }
+
+        /* Square overlay that matches the drawn logo even when it is letterboxed */
+        .mk-spots {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            height: 100%;
+            max-width: 100%;
+            aspect-ratio: 1;
+        }
+
+        .mk-spots[hidden] {
+            display: none;
+        }
+
+        .mk-spots button {
+            position: absolute;
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mk-spots button:focus-visible {
+            outline: none;
+            border-color: #0e8fa8;
+            background: rgba(0, 200, 230, 0.22);
+        }
+
+        @media (hover: hover) {
+            .mk-spots button:hover {
+                border-color: #0e8fa8;
+                background: rgba(0, 200, 230, 0.22);
+            }
+        }
+
+        .mk-hint {
+            margin: 6px 0 8px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        .mk-hint.is-off {
+            visibility: hidden;
+        }
+
+        .mk-tabs {
+            display: grid;
+            grid-template-columns: 1.15fr .8fr .85fr 1.45fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--surface-2);
+        }
+
+        .mk-tabs button {
+            min-width: 0;
+            min-height: 40px;
+            padding: 0 2px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--ink-soft);
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .mk-tabs button[aria-selected="true"] {
+            background: linear-gradient(180deg, #f6d27c, #d4943a);
+            color: var(--accent-ink);
+        }
+
+        @media (max-width: 360px) {
+            .mk-tabs button {
+                font-size: 12.5px;
+            }
+        }
+
         .app {
             padding-bottom: 72px;
         }
@@ -1161,6 +1388,18 @@
 </head>
 
 <body>
+    <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
+    <script>
+        (() => {
+            const splash = document.getElementById("splash");
+            const remove = () => splash.remove();
+            splash.addEventListener("animationend", e => {
+                if (e.target === splash) remove();
+            });
+            splash.addEventListener("click", remove);
+            setTimeout(remove, 1800); // safety net when animations don't run
+        })();
+    </script>
     <main class="app">
         <div id="topSentinel" aria-hidden="true"></div>
         <header class="topbar" id="topbar">
@@ -1168,9 +1407,9 @@
                 <img src="icon.svg" alt="" />
                 <div class="brand-text">
                     <h1 data-i18n="title">村落建造金額計算器</h1>
-                    <span class="maker"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <button type="button" class="maker" data-mk-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z" />
-                        </svg>大佬群CSL製作</span>
+                        </svg>大佬群製作</button>
                 </div>
             </div>
             <div class="lang">
@@ -1274,7 +1513,8 @@
             </div>
             <p data-i18n="notice">數據參考公開網頁與社群整理資料，僅供參考，實際遊戲內容請以官方或遊戲內顯示為準。</p>
             <p id="dataCount"></p>
-            <p>© <span id="year"></span> 大佬群CSL</p>
+            <p>Copyright © <span id="year"></span> <button type="button" class="mk-link" data-mk-open
+                    aria-haspopup="dialog">大佬群</button> 製作</p>
         </footer>
     </main>
 
@@ -1305,6 +1545,37 @@
             <div class="map-path" id="mapPath"></div>
         </div>
     </div>
+
+    <dialog class="mk" id="mk" closedby="any" aria-labelledby="mkTitle">
+        <div class="mk-head">
+            <h2 id="mkTitle">大佬群</h2>
+            <button type="button" class="mk-close" id="mkClose" aria-label="關閉" data-i18n-aria="mapClose">✕</button>
+        </div>
+        <div class="mk-body">
+            <div class="mk-stage" id="mkStage" role="tabpanel" aria-labelledby="mkTab0">
+                <img id="mkImg" src="mark.webp" alt="大佬群 logo" width="480" height="480" />
+                <!-- Badge areas measured on the 1024px logo, as % of its width and height -->
+                <div class="mk-spots" id="mkSpots">
+                    <button type="button" data-team="0" aria-label="CM大佬群"
+                        style="left:6.05%;top:12.5%;width:39.16%;height:20.41%"></button>
+                    <button type="button" data-team="1" aria-label="SOF大佬群"
+                        style="left:54.98%;top:12.4%;width:40.53%;height:19.63%"></button>
+                    <button type="button" data-team="2" aria-label="Gangster大佬群"
+                        style="left:1.66%;top:68.26%;width:47.46%;height:19.63%"></button>
+                    <button type="button" data-team="3" aria-label="CM.B大佬群"
+                        style="left:54%;top:68.26%;width:42.87%;height:19.04%"></button>
+                </div>
+            </div>
+            <p class="mk-hint" id="mkHint" data-i18n="teamHint">點選隊伍查看</p>
+            <div class="mk-tabs" id="mkTabs" role="tablist" aria-labelledby="mkTitle">
+                <button type="button" role="tab" id="mkTab0" aria-controls="mkStage" data-team="-1" aria-selected="true">大佬群</button>
+                <button type="button" role="tab" id="mkTab1" aria-controls="mkStage" data-team="0" aria-selected="false" tabindex="-1">CM</button>
+                <button type="button" role="tab" id="mkTab2" aria-controls="mkStage" data-team="1" aria-selected="false" tabindex="-1">SOF</button>
+                <button type="button" role="tab" id="mkTab3" aria-controls="mkStage" data-team="2" aria-selected="false" tabindex="-1">Gangster</button>
+                <button type="button" role="tab" id="mkTab4" aria-controls="mkStage" data-team="3" aria-selected="false" tabindex="-1">CM.B</button>
+            </div>
+        </div>
+    </dialog>
 
     <script>
         const DATA_FILE = "villages_cost.json";
@@ -2094,6 +2365,72 @@
             store.set(LANG_KEY, currentLang);
             applyI18n();
         });
+
+        /* ---------- Team logo dialog ---------- */
+        const TEAMS = [
+            { name: "CM大佬群", src: "team-cm.webp" },
+            { name: "SOF大佬群", src: "team-sof.webp" },
+            { name: "Gangster大佬群", src: "team-gangster.webp" },
+            { name: "CM.B大佬群", src: "team-cmb.webp" }
+        ];
+        const mk = $("mk");
+        const mkImg = $("mkImg");
+        const mkTabs = Array.from($("mkTabs").children);
+
+        // i = -1 shows the logo, 0-3 shows that team's screenshot
+        function showTeam(i) {
+            const team = TEAMS[i];
+            mkImg.src = team ? team.src : "mark.webp";
+            mkImg.alt = team ? team.name : "大佬群 logo";
+            $("mkStage").classList.toggle("is-team", !!team);
+            $("mkStage").setAttribute("aria-labelledby", mkTabs[i + 1].id);
+            $("mkSpots").hidden = !!team;
+            $("mkHint").classList.toggle("is-off", !!team);
+            mkTabs.forEach((tab, n) => {
+                tab.setAttribute("aria-selected", String(n === i + 1));
+                tab.tabIndex = n === i + 1 ? 0 : -1;
+            });
+        }
+
+        document.querySelectorAll("[data-mk-open]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                showTeam(-1);
+                mk.showModal();
+            });
+        });
+        $("mkClose").addEventListener("click", () => mk.close());
+        mk.addEventListener("close", () => {
+            if (!mk.open) showTeam(-1); // the event can arrive late, after reopening
+        });
+        // Backdrop click for browsers without closedby (Safari)
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+            mk.addEventListener("click", e => {
+                if (e.target !== mk) return;
+                const box = mk.getBoundingClientRect();
+                const inside = e.clientX >= box.left && e.clientX <= box.right
+                    && e.clientY >= box.top && e.clientY <= box.bottom;
+                if (!inside) mk.close();
+            });
+        }
+        $("mkSpots").addEventListener("click", e => {
+            const spot = e.target.closest("button");
+            if (!spot) return;
+            const i = Number(spot.dataset.team);
+            showTeam(i);
+            mkTabs[i + 1].focus(); // the badge areas are hidden now
+        });
+        mkTabs.forEach((tab, n) => {
+            tab.addEventListener("click", () => showTeam(n - 1));
+            tab.addEventListener("keydown", e => {
+                const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                if (!step) return;
+                e.preventDefault();
+                const next = (n + step + mkTabs.length) % mkTabs.length;
+                showTeam(next - 1);
+                mkTabs[next].focus();
+            });
+        });
+        TEAMS.forEach(team => { new Image().src = team.src; });
 
         /* ---------- Loading ---------- */
         async function loadJson(file) {

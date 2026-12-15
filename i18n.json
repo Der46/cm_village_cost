@@ -95,7 +95,8 @@
         "mapPriceNote": "價格已套用：{discount}",
         "mapCurrentTag": "目前村落",
         "contactDev": "聯絡網頁開發者",
-        "contactHint": "加入 LINE 群組後請標記 @CSL"
+        "contactHint": "加入 LINE 群組後請標記 @CSL",
+        "teamHint": "點選隊伍查看"
     },
     "en": {
         "htmlLang": "en",
@@ -193,7 +194,8 @@
         "mapPriceNote": "Prices shown with: {discount}",
         "mapCurrentTag": "Current",
         "contactDev": "Contact the developer",
-        "contactHint": "After joining the LINE group, please tag @CSL"
+        "contactHint": "After joining the LINE group, please tag @CSL",
+        "teamHint": "Tap a team to view it"
     },
     "vi": {
         "htmlLang": "vi",
@@ -291,7 +293,8 @@
         "mapPriceNote": "Giá đã áp dụng: {discount}",
         "mapCurrentTag": "Làng hiện tại",
         "contactDev": "Liên hệ nhà phát triển",
-        "contactHint": "Sau khi vào nhóm LINE, vui lòng gắn thẻ @CSL"
+        "contactHint": "Sau khi vào nhóm LINE, vui lòng gắn thẻ @CSL",
+        "teamHint": "Chạm vào một đội để xem"
     },
     "ja": {
         "htmlLang": "ja",
@@ -389,7 +392,8 @@
         "mapPriceNote": "表示価格：{discount}",
         "mapCurrentTag": "現在の村",
         "contactDev": "開発者に連絡",
-        "contactHint": "LINEグループに参加後、@CSL をメンションしてください"
+        "contactHint": "LINEグループに参加後、@CSL をメンションしてください",
+        "teamHint": "チームをタップして表示"
     },
     "ko": {
         "htmlLang": "ko",
@@ -487,7 +491,8 @@
         "mapPriceNote": "적용된 가격: {discount}",
         "mapCurrentTag": "현재 마을",
         "contactDev": "개발자에게 연락",
-        "contactHint": "LINE 그룹에 참여한 뒤 @CSL 을 태그해 주세요"
+        "contactHint": "LINE 그룹에 참여한 뒤 @CSL 을 태그해 주세요",
+        "teamHint": "팀을 눌러 확인하세요"
     },
     "th": {
         "htmlLang": "th",
@@ -585,7 +590,8 @@
         "mapPriceNote": "ราคาที่ใช้: {discount}",
         "mapCurrentTag": "หมู่บ้านปัจจุบัน",
         "contactDev": "ติดต่อผู้พัฒนา",
-        "contactHint": "เข้ากลุ่ม LINE แล้วแท็ก @CSL"
+        "contactHint": "เข้ากลุ่ม LINE แล้วแท็ก @CSL",
+        "teamHint": "แตะที่ทีมเพื่อดู"
     },
     "id": {
         "htmlLang": "id",
@@ -683,7 +689,8 @@
         "mapPriceNote": "Harga dengan: {discount}",
         "mapCurrentTag": "Saat ini",
         "contactDev": "Hubungi pengembang",
-        "contactHint": "Setelah bergabung ke grup LINE, tag @CSL"
+        "contactHint": "Setelah bergabung ke grup LINE, tag @CSL",
+        "teamHint": "Ketuk tim untuk melihat"
     },
     "es": {
         "htmlLang": "es",
@@ -781,7 +788,8 @@
         "mapPriceNote": "Precios con: {discount}",
         "mapCurrentTag": "Actual",
         "contactDev": "Contactar al desarrollador",
-        "contactHint": "Tras unirte al grupo de LINE, etiqueta a @CSL"
+        "contactHint": "Tras unirte al grupo de LINE, etiqueta a @CSL",
+        "teamHint": "Toca un equipo para verlo"
     },
     "pt": {
         "htmlLang": "pt",
@@ -879,6 +887,7 @@
         "mapPriceNote": "Preços com: {discount}",
         "mapCurrentTag": "Atual",
         "contactDev": "Falar com o desenvolvedor",
-        "contactHint": "Depois de entrar no grupo do LINE, marque @CSL"
+        "contactHint": "Depois de entrar no grupo do LINE, marque @CSL",
+        "teamHint": "Toque num time para ver"
     }
 }
