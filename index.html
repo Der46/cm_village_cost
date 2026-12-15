@@ -1628,13 +1628,14 @@
             state[k] = String(state[k] || "").replace(/\D/g, "");
         });
 
-        // First visit: fill every tab with an example so results show right away
-        const EXAMPLE = { cur: "10", coins: "1500000000", target: "15", single: "50" };
-        if (!state.seeded) {
-            Object.keys(EXAMPLE).forEach(k => {
-                if (!state[k]) state[k] = EXAMPLE[k];
+        // Older versions pre-filled example values and marked them with "seeded".
+        // Clear the ones never changed, once; whatever the user typed stays.
+        if (state.seeded) {
+            const oldExample = { cur: "10", coins: "1500000000", target: "15", single: "50" };
+            Object.keys(oldExample).forEach(k => {
+                if (state[k] === oldExample[k]) state[k] = "";
             });
-            state.seeded = true;
+            delete state.seeded;
         }
 
         let currentLang = store.get(LANG_KEY, "zh-Hant");
@@ -2113,7 +2114,7 @@
             Object.keys(stepperFields).forEach(id => {
                 $(id).placeholder = placeholder;
             });
-            coinInput.placeholder = ready ? "0" : placeholder;
+            coinInput.placeholder = placeholder;
             if (state.coins) coinInput.value = formatNumber(BigInt(state.coins));
 
             $("dataCount").textContent = ready ? t("dataCount", { count: villages.length }) : "";
