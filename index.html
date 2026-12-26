@@ -94,9 +94,8 @@
             z-index: 30;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 12px;
-            padding: max(14px, env(safe-area-inset-top)) 0 10px;
+            padding: max(12px, env(safe-area-inset-top)) 0 10px;
             background: var(--page);
             /* paint the page colour edge to edge without causing horizontal scroll */
             box-shadow: 0 0 0 100vmax var(--page);
@@ -108,7 +107,37 @@
             clip-path: inset(0 -100vmax -14px);
         }
 
+        /* Back to the schedule, the entry page of all the guides */
+        .home-link {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 44px;
+            min-height: 44px;
+            margin-left: -10px;
+            padding: 0 10px;
+            border-radius: 12px;
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .home-link:hover {
+            background: var(--surface-2);
+        }
+
+        .home-link svg {
+            width: 22px;
+            height: 22px;
+            flex: none;
+        }
+
         .brand {
+            flex: 1;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -179,31 +208,40 @@
         .lang {
             position: relative;
             flex: none;
+            display: flex;
+            align-items: center;
         }
 
         .lang select {
             appearance: none;
+            height: 44px;
             border: 1px solid var(--line);
             background: var(--surface);
             border-radius: 999px;
-            padding: 8px 32px 8px 14px;
+            padding: 0 14px 0 36px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            max-width: 160px;
+            field-sizing: content;
+            max-width: 180px;
         }
 
-        .lang::after {
-            content: "";
+        .lang option {
+            color: var(--ink);
+        }
+
+        .lang svg {
             position: absolute;
-            right: 14px;
-            top: 50%;
-            width: 7px;
-            height: 7px;
-            border-right: 2px solid var(--ink-soft);
-            border-bottom: 2px solid var(--ink-soft);
-            transform: translateY(-70%) rotate(45deg);
+            left: 12px;
+            z-index: 1;
+            width: 18px;
+            height: 18px;
+            color: var(--ink-soft);
             pointer-events: none;
+        }
+
+        .lang-short {
+            display: none;
         }
 
         .subtitle {
@@ -1330,18 +1368,50 @@
             }
         }
 
-        @media (max-width: 430px) {
-            .brand h1 {
-                font-size: 17px;
+        /* Phones: icon-only home link, and a short language name (中文, EN, ...) under a see-through select */
+        @media (max-width: 600px) {
+            .topbar {
+                gap: 6px;
+            }
+
+            .home-link span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
             }
 
             .brand img {
-                width: 34px;
-                height: 34px;
+                display: none;
+            }
+
+            .lang {
+                height: 44px;
+            }
+
+            .lang-short {
+                display: block;
+                z-index: 1;
+                padding: 0 12px 0 34px;
+                font-size: 14px;
+                font-weight: 700;
+                pointer-events: none;
             }
 
             .lang select {
-                max-width: 120px;
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                padding: 0;
+                color: transparent;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .brand h1 {
+                font-size: clamp(15px, 4.6vw, 17px);
+                text-wrap: balance;
             }
 
             .panel {
@@ -1403,6 +1473,9 @@
     <main class="app">
         <div id="topSentinel" aria-hidden="true"></div>
         <header class="topbar" id="topbar">
+            <a class="home-link" href="https://der46.github.io/coin-schedule/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                </svg><span data-i18n="homeLink">首頁</span></a>
             <div class="brand">
                 <img src="icon.svg" alt="" />
                 <div class="brand-text">
@@ -1413,6 +1486,10 @@
                 </div>
             </div>
             <div class="lang">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c5 5.4 5 12.6 0 18M12 3c-5 5.4-5 12.6 0 18" />
+                </svg>
+                <span class="lang-short" id="languageShort" aria-hidden="true">中文</span>
                 <label for="languageSelect" class="sr-only" data-i18n="languageLabel">語言</label>
                 <select id="languageSelect" disabled>
                     <option value="zh-Hant">中文</option>
@@ -1582,7 +1659,8 @@
         const I18N_FILE = "i18n.json";
         const NAMES_FILE = "village_names.json";
         const STATE_KEY = "coin999_state";
-        const LANG_KEY = "coin999_lang";
+        const LANG_KEY = "coin999_lang"; // shared by all the guide sites
+        const LANGS = ["zh-Hant", "en", "vi", "ja", "ko", "th", "id", "es", "pt"];
         const DISCOUNTS = [0, 10, 20, 25, 30, 40];
         const TABS = ["reach", "range", "single"];
 
@@ -1638,7 +1716,16 @@
             delete state.seeded;
         }
 
-        let currentLang = store.get(LANG_KEY, "zh-Hant");
+        // "zh-TW", "pt-BR"... written by another site still mean our Chinese / Portuguese
+        function matchLang(value) {
+            const code = String(value || "").toLowerCase();
+            if (code.startsWith("zh")) return "zh-Hant";
+            if (code.startsWith("pt")) return "pt";
+            return LANGS.includes(code) ? code : null;
+        }
+
+        let currentLang = matchLang(new URLSearchParams(location.search).get("lang")) ||
+            matchLang(store.get(LANG_KEY, "")) || "zh-Hant";
 
         const $ = id => document.getElementById(id);
         const languageSelect = $("languageSelect");
@@ -2119,6 +2206,7 @@
 
             $("dataCount").textContent = ready ? t("dataCount", { count: villages.length }) : "";
             languageSelect.value = currentLang;
+            $("languageShort").textContent = currentLang === "zh-Hant" ? "中文" : currentLang.toUpperCase();
 
             if (statusKey) setStatus(statusKey, statusParams);
             renderAll();
@@ -2364,7 +2452,22 @@
         languageSelect.addEventListener("change", () => {
             currentLang = languageSelect.value;
             store.set(LANG_KEY, currentLang);
+            // A ?lang= left in the address would undo the choice on reload
+            const url = new URL(location.href);
+            if (url.searchParams.has("lang")) {
+                url.searchParams.delete("lang");
+                history.replaceState(history.state, "", url);
+            }
             applyI18n();
+        });
+
+        // Back button: the page may return from memory after the language was changed on another site
+        window.addEventListener("pageshow", e => {
+            const saved = e.persisted && matchLang(store.get(LANG_KEY, ""));
+            if (saved && saved !== currentLang) {
+                currentLang = saved;
+                applyI18n();
+            }
         });
 
         /* ---------- Team logo dialog ---------- */

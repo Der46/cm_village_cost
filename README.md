@@ -17,7 +17,8 @@
 - **折扣試算**：可選擇 10%～40% off 等建造折扣，三種模式共用，即時重新計算，並列出各折扣比較。
 - **單一村落查詢**：查詢任一村落的建造總金額，並列出各折扣下的金額。
 - **記住輸入**：分頁、折扣與輸入值會保存在瀏覽器，下次開啟直接接續。
-- **多語系**：繁體中文、English、Tiếng Việt、日本語、한국어、ไทย、Bahasa Indonesia、Español、Português。
+- **多語系**：繁體中文、English、Tiếng Việt、日本語、한국어、ไทย、Bahasa Indonesia、Español、Português。語言選擇和其他攻略頁共用（`localStorage` 的 `coin999_lang`）。
+- **回首頁**：標題列最左邊的房子按鈕回到活動時刻表。
 - **可加入主畫面**：附 SVG / PNG App icon 與 Web App Manifest，可在手機上「加入主畫面」當成 App 使用。
 
 ## 檔案結構
