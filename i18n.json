@@ -2,6 +2,7 @@
     "zh-Hant": {
         "htmlLang": "zh-Hant",
         "pageTitle": "村落建造金額計算器",
+        "homeLink": "首頁",
         "languageLabel": "語言",
         "title": "村落建造金額計算器",
         "subtitle": "選好折扣，輸入村落與金幣，馬上算出要花多少、能蓋到哪。",
@@ -101,6 +102,7 @@
     "en": {
         "htmlLang": "en",
         "pageTitle": "Village Build Cost Calculator",
+        "homeLink": "Home",
         "languageLabel": "Language",
         "title": "Village Build Cost Calculator",
         "subtitle": "Pick a discount, enter your village and coins, and see the cost and how far you can go.",
@@ -200,6 +202,7 @@
     "vi": {
         "htmlLang": "vi",
         "pageTitle": "Công cụ tính chi phí xây làng",
+        "homeLink": "Trang chủ",
         "languageLabel": "Ngôn ngữ",
         "title": "Công cụ tính chi phí xây làng",
         "subtitle": "Chọn giảm giá, nhập làng và số xu để biết chi phí và có thể xây tới đâu.",
@@ -299,6 +302,7 @@
     "ja": {
         "htmlLang": "ja",
         "pageTitle": "村建設コスト計算機",
+        "homeLink": "ホーム",
         "languageLabel": "言語",
         "title": "村建設コスト計算機",
         "subtitle": "割引を選び、村とコインを入力すると、必要コインとどこまで建てられるかがすぐ分かります。",
@@ -398,6 +402,7 @@
     "ko": {
         "htmlLang": "ko",
         "pageTitle": "마을 건설 비용 계산기",
+        "homeLink": "홈",
         "languageLabel": "언어",
         "title": "마을 건설 비용 계산기",
         "subtitle": "할인을 고르고 마을과 코인을 입력하면 필요한 코인과 어디까지 지을 수 있는지 바로 알 수 있어요.",
@@ -497,6 +502,7 @@
     "th": {
         "htmlLang": "th",
         "pageTitle": "เครื่องคำนวณค่าใช้จ่ายสร้างหมู่บ้าน",
+        "homeLink": "หน้าแรก",
         "languageLabel": "ภาษา",
         "title": "เครื่องคำนวณค่าใช้จ่ายสร้างหมู่บ้าน",
         "subtitle": "เลือกส่วนลด ใส่หมู่บ้านและจำนวนเหรียญ แล้วดูค่าใช้จ่ายและสร้างได้ถึงไหนทันที",
@@ -596,6 +602,7 @@
     "id": {
         "htmlLang": "id",
         "pageTitle": "Kalkulator Biaya Bangun Desa",
+        "homeLink": "Beranda",
         "languageLabel": "Bahasa",
         "title": "Kalkulator Biaya Bangun Desa",
         "subtitle": "Pilih diskon, masukkan desa dan koin, lalu lihat biayanya dan sampai mana kamu bisa membangun.",
@@ -695,6 +702,7 @@
     "es": {
         "htmlLang": "es",
         "pageTitle": "Calculadora de coste de aldeas",
+        "homeLink": "Inicio",
         "languageLabel": "Idioma",
         "title": "Calculadora de coste de aldeas",
         "subtitle": "Elige un descuento, ingresa tu aldea y tus monedas, y mira el costo y hasta dónde llegas.",
@@ -794,6 +802,7 @@
     "pt": {
         "htmlLang": "pt",
         "pageTitle": "Calculadora de custo de aldeias",
+        "homeLink": "Início",
         "languageLabel": "Idioma",
         "title": "Calculadora de custo de aldeias",
         "subtitle": "Escolha um desconto, informe sua vila e suas moedas e veja o custo e até onde você chega.",
